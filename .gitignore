@@ -1,0 +1,41 @@
+# Flutter and Dart generated state.
+.dart_tool/
+.packages
+.pub/
+.pub-cache/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+coverage/
+doc/api/
+# Resolve the library against each consumer SDK; keep the example lockfile.
+/pubspec.lock
+# Locally generated example runners.
+/example/android/
+/example/ios/
+/example/linux/
+/example/macos/
+/example/windows/
+/example/web/
+/example/.metadata
+# Editors, logs, and system files.
+.DS_Store
+.idea/
+.vscode/
+*.iml
+*.log
+*.swp
+*.tmp
+# Private configuration and signing material.
+.env
+.env.*
+!.env.example
+*.local.json
+local/
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.jks
+*.keystore
