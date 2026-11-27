@@ -12,14 +12,15 @@ const Text('Hello, WidgetNest')
     .wrapWithClipRRect(borderRadius: BorderRadius.circular(12));
 ```
 
-WidgetNest is a Flutter-only library of small widget, list, context, and string
+WidgetNest is a Flutter extension library of small widget, list, context, and string
 extensions. It started as an extraction from Bru and is maintained separately.
-No app initialization, generated code, services, assets, or third-party runtime
-packages are required. Existing Bru imports and behavior remain untouched.
+No app initialization, generated code, services, or assets are required.
+The core wrappers use Flutter widgets; theme helpers use Flutter’s official
+`material_ui` package. Existing Bru imports and behavior remain untouched.
 
 ## Installation
 
-Requires **Flutter 3.35+ and Dart 3.9+ (below Dart 4)**. The package is hosted on
+Requires **Flutter 3.47+ and Dart 3.13+ (below Dart 4)**. The package is hosted on
 GitHub and is **not published to pub.dev**; `publish_to: none` remains set.
 
 Add a Git dependency to your app:
@@ -28,6 +29,7 @@ Add a Git dependency to your app:
 dependencies:
   flutter:
     sdk: flutter
+  material_ui: ^1.11.0
   widget_nest:
     git:
       url: https://github.com/sadreactonly/widget_nest.git
@@ -39,7 +41,7 @@ clone the repository beside your app and use `path: ../widget_nest` instead of
 `git`. Run `flutter pub get`, then import:
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widget_nest/widget_nest.dart';
 ```
 
@@ -99,10 +101,22 @@ Use `context.mediaSize` for the ambient view size, not a widget's available widt
 Use `LayoutBuilder` for parent constraints. `context.textScaler` retains Flutter's
 nonlinear accessibility scaling instead of exposing a deprecated scale factor.
 
+## Migrating from the local 0.1 / 0.2 extraction
+
+Version 0.3 requires Flutter 3.47+ and uses `material_ui` for `theme`,
+`colorScheme`, and `textTheme`. Update your app's Material imports to
+`package:material_ui/material_ui.dart` and declare `material_ui` directly when
+importing it. Use the matching `MaterialApp` and `Theme` from that package.
+Old `package:flutter/material.dart` theme types are not interchangeable with the
+new types. The layout wrappers themselves still use core Flutter widgets.
+
+Bru was not migrated or edited. See the [migration details](docs/modernization.md).
+
 ## Compatibility and layout notes
 
-- Version 0.2 adds optional parameters and helpers. Existing names, return types,
-  default values, and `condition: false` identity behavior are preserved.
+- Wrapper names, return types, default values, and `condition: false` identity
+  behavior are preserved. Version 0.3 migrates theme helpers to `material_ui`:
+  their Material types are different from the old SDK Material types.
 - `toWrapWidget` still wraps direct `Row` children in `IntrinsicWidth` by default.
   Set `constrainRows: false` to opt out. Intrinsic measurement can be expensive;
   avoid it for large layouts or rows containing flex children.
@@ -148,7 +162,7 @@ flutter analyze --fatal-infos
 flutter test
 ```
 
-CI runs these checks against Flutter 3.35.0 and the current stable channel.
+CI runs these checks against Flutter 3.47.0 and the current stable channel.
 See [architecture](docs/architecture.md), [modernization notes](docs/modernization.md),
 [contribution guidance](CONTRIBUTING.md), and the [changelog](CHANGELOG.md).
 

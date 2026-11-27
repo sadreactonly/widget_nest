@@ -1,12 +1,13 @@
 name: widget_nest
-description: Fluent Flutter widget wrappers and small context, list, and string conveniences.
-version: 0.2.0
+description: Fluent Flutter widget wrappers with modern Material theme, list, and string conveniences.
+version: 0.3.0
 repository: https://github.com/sadreactonly/widget_nest
 publish_to: none
 environment:
-  sdk: '>=3.9.0 <4.0.0'
-  flutter: '>=3.35.0'
+  sdk: '>=3.13.0 <4.0.0'
+  flutter: '>=3.47.0'
 dependencies:
+  material_ui: ^1.11.0
   flutter:
     sdk: flutter
 dev_dependencies:

@@ -13,8 +13,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - label: '3.35.0'
-            version: '3.35.0'
+          - label: '3.47.0'
+            version: '3.47.0'
           - label: stable
             version: ''
     steps:

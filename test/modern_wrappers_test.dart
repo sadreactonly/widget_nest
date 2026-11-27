@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:widget_nest/widget_nest.dart';
 
@@ -71,7 +71,7 @@ void main() {
     final child = const SizedBox(width: 30, height: 30);
     final clipped = child.wrapWithContainer(
       clipBehavior: Clip.antiAlias,
-      decoration: const BoxDecoration(color: Colors.blue),
+      decoration: const BoxDecoration(color: Color(0xFF2196F3)),
     );
     expect(clipped.clipBehavior, Clip.antiAlias);
     await tester.pumpWidget(

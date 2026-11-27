@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 extension WrapWithColumnExtension on List<Widget> {
   /// Wraps this widget with column and returns that [Column] widget
@@ -101,8 +101,7 @@ extension ListToWrapWidgetExtensions on List<Widget> {
     clipBehavior: clipBehavior,
     children:
         //because [Row] wants the full screen width by default:
-        map(
-          (e) => constrainRows && e is Row ? IntrinsicWidth(child: e) : e,
-        ).toList(),
+        map((e) => constrainRows && e is Row ? IntrinsicWidth(child: e) : e)
+            .toList(),
   );
 }

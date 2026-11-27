@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:widget_nest/widget_nest.dart';
 
@@ -41,9 +41,8 @@ void main() {
           child: SizedBox(
             width: 100,
             height: 100,
-            child: const SizedBox(
-              height: 500,
-            ).wrapWithSingleChildScrollView(controller: controller),
+            child: const SizedBox(height: 500)
+                .wrapWithSingleChildScrollView(controller: controller),
           ),
         ),
       ),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 extension WrapWithRowExtension on Widget {
   /// Wraps this widget with row and returns that [Row] widget

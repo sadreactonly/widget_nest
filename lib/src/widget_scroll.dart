@@ -1,5 +1,5 @@
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 extension WrapWithSingleChildScrollView on Widget {
   /// Wraps this widget in a vertical [SingleChildScrollView].

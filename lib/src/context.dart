@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Theme access without any application-specific localisation dependency.
 extension ContextExtension on BuildContext {

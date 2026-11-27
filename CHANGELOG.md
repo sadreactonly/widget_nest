@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 — modern Material support
+
+- **Breaking:** require Flutter 3.47 / Dart 3.13 and migrate theme helper types
+  from bundled Material to the official material_ui package.
+- Use core widgets imports wherever no Material widgets are needed.
+- Update the example, tests, migration guide, and minimum/stable CI matrix.
+- Keep pub.dev publication disabled and Bru unchanged.
+
 ## 0.2.0 — GitHub release preparation
 
 - Added row/column spacing, list-to-row composition, conditional wrapper keys,

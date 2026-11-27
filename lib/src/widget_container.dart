@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 extension WrapWithContainerExtension on Widget {
   /// Wraps `this` widget to a [Container]

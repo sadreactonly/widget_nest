@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widget_nest/widget_nest.dart';
 
 void main() => runApp(const WidgetNestExample());
@@ -47,19 +47,17 @@ class _ExamplePageState extends State<_ExamplePage> {
                   .wrapWithClipRRect(borderRadius: BorderRadius.circular(12)),
               const SizedBox(height: 24),
               <Widget>[
-                const Chip(label: Text('Flutter only')),
+                const Chip(label: Text('Core widgets')),
                 const Chip(label: Text('Chainable')),
-                const Chip(label: Text('Flutter SDK only')),
+                const Chip(label: Text('Official Material')),
               ].toWrapWidget(spacing: 8, runSpacing: 8),
               const SizedBox(height: 24),
               Row(
                 children: [
-                  const Text(
-                    'Expanded stays directly inside a Row.',
-                  ).wrapWithExpanded(),
-                  const Icon(
-                    Icons.check_circle_outline,
-                  ).wrapWithSizedBox(width: 40, height: 40),
+                  const Text('Expanded stays directly inside a Row.')
+                      .wrapWithExpanded(),
+                  const Icon(Icons.check_circle_outline)
+                      .wrapWithSizedBox(width: 40, height: 40),
                 ],
               ),
               const SizedBox(height: 24),

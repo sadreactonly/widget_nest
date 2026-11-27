@@ -1,5 +1,21 @@
 # Modernization notes
 
+## 0.3.0 — standalone Material migration
+
+Flutter 3.50 deprecates the bundled Material import. With explicit approval,
+WidgetNest now uses the official `material_ui` package and requires Flutter 3.47
+with Dart 3.13 or newer. The context theme getters return `material_ui`'s
+`ThemeData`, `ColorScheme`, and `TextTheme`; this is a breaking change for apps
+that use the old bundled Material types. Update imports, add `material_ui` as a
+direct dependency in the consuming app, and use its `MaterialApp` and `Theme`.
+
+Core widget wrappers import `flutter/widgets.dart` and do not depend on Material
+widgets. The example and theme tests use the new Material package. CI checks
+Flutter 3.47.0 and stable without suppressing deprecation diagnostics.
+
+See Flutter's [official migration guide](https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui).
+
+
 ## 0.2.0
 
 This update keeps the original wrapper API compatible while exposing useful
@@ -31,6 +47,6 @@ The installed SDK constructors and official Flutter references were checked:
 - [MediaQuery](https://api.flutter.dev/flutter/widgets/MediaQuery-class.html)
 - [SafeArea](https://api.flutter.dev/flutter/widgets/SafeArea-class.html)
 
-The minimum SDK remains Flutter 3.35 / Dart 3.9 and CI checks both that minimum
-and stable. There are no external runtime dependencies to upgrade. Both manifests
-remain private to pub.dev (`publish_to: none`). Bru keeps its independent copy.
+The 0.2 changes originally retained Flutter 3.35 / Dart 3.9 compatibility.
+Version 0.3 supersedes that minimum as described above. Both manifests still
+disable pub.dev publication (`publish_to: none`). Bru keeps its independent copy.
